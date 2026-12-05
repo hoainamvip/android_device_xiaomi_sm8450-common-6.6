@@ -67,6 +67,7 @@ on init
     chmod 0660 /sys/fs/cgroup/memory/bg/tasks
 
 on post-fs
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /system_dlkm/lib/modules tipc
 
 on early-boot
     # set RLIMIT_MEMLOCK to 64MB
@@ -88,7 +89,6 @@ on early-boot
     chmod 0664 /mnt/vendor/persist/data/pfm/licenses/store_4
 
 on boot
-    insmod /system_dlkm/lib/modules/tipc.ko
     chown bluetooth bluetooth /sys/module/bluetooth_power/parameters/power
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/type
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/state
