@@ -67,6 +67,8 @@ on init
     chmod 0660 /sys/fs/cgroup/memory/bg/tasks
 
 on post-fs
+    # Load TIPC GKI module before netmgrd/qcrild start
+    insmod /system_dlkm/lib/modules/tipc.ko
 
 on early-boot
     # set RLIMIT_MEMLOCK to 64MB
